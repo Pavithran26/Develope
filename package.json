@@ -1,6 +1,6 @@
 {
   "name": "develope",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A portable, agent-independent software development skill and CLI.",
   "type": "module",
   "bin": { "develope": "./bin/develope.js" },
