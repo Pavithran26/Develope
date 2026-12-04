@@ -14,21 +14,26 @@ function run(...args) {
 test("prints version", () => {
   const result = run("--version");
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /0\.1\.0/);
+  assert.match(result.stdout, /0\\.1\\.1/);
 });
 
-test("lists supported agents", () => {
+test("lists all supported agents and their documented paths", () => {
   const result = run("list");
   assert.equal(result.status, 0);
-  for (const agent of ["claude", "codex", "cursor", "copilot", "gemini", "windsurf", "opencode"]) {
+  for (const agent of ["claude", "codex", "cursor", "copilot", "gemini", "antigravity", "kiro", "windsurf", "opencode"]) {
     assert.match(result.stdout, new RegExp(agent));
   }
+  assert.match(result.stdout, /~\\/\.gemini\\/config\\/skills\\/develope/);
+  assert.match(result.stdout, /~\\/\.kiro\\/skills\\/develope/);
+  assert.match(result.stdout, /~\\/\.copilot\\/skills\\/develope/);
+  assert.match(result.stdout, /project: \.agents\\/skills\\/develope/);
 });
 
-test("doctor detects bundled skill", () => {
+test("doctor detects bundled skill and configured targets", () => {
   const result = run("doctor");
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /Bundled skill: present/);
+  assert.match(result.stdout, /Agent targets: 9 configured/);
 });
 
 test("unknown agent fails clearly", () => {
