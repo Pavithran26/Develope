@@ -1,0 +1,15 @@
+{
+  "name": "develope",
+  "version": "0.1.0",
+  "description": "A portable, agent-independent software development skill and CLI.",
+  "type": "module",
+  "bin": { "develope": "./bin/develope.js" },
+  "files": ["bin/", "skills/", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "keywords": ["agent-skills", "developer-tools", "ai-agents", "software-development", "cli"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Pavithran26/Develope.git" },
+  "homepage": "https://github.com/Pavithran26/Develope",
+  "bugs": { "url": "https://github.com/Pavithran26/Develope/issues" },
+  "scripts": { "test": "node --test", "check": "node --check bin/develope.js" }
+}
