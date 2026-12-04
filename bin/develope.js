@@ -98,7 +98,7 @@ async function doctor() {
   console.log(`Node.js: ${process.version} ${nodeMajor >= 18 ? "(supported)" : "(requires >=18)"}`);
   try {
     const content = await readFile(path.join(SKILL_SOURCE, "SKILL.md"), "utf8");
-    const hasFrontmatter = /^---\\s*\\n[\\s\\S]*?\\n---/u.test(content);
+    const hasFrontmatter = content.startsWith("---\n") && content.indexOf("\n---", 4) !== -1;
     console.log(`Bundled skill: ${hasFrontmatter ? "present (valid frontmatter detected)" : "present (frontmatter not detected)"}`);
   } catch {
     console.error("Bundled skill: MISSING");
