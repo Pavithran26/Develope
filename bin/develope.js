@@ -1,19 +1,21 @@
 #!/usr/bin/env node
-import { cp, mkdir, readFile, readdir, rm, stat } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL_SOURCE = path.join(ROOT, "skills", "develope");
 const AGENTS = {
   claude: { user: ".claude/skills", project: ".claude/skills" },
   codex: { user: ".agents/skills", project: ".agents/skills" },
   cursor: { user: ".cursor/skills", project: ".cursor/skills" },
-  copilot: { user: ".github/skills", project: ".github/skills" },
+  copilot: { user: ".copilot/skills", project: ".github/skills" },
   gemini: { user: ".gemini/skills", project: ".gemini/skills" },
+  antigravity: { user: ".gemini/config/skills", project: ".agents/skills" },
+  kiro: { user: ".kiro/skills", project: ".kiro/skills" },
   windsurf: { user: ".windsurf/skills", project: ".windsurf/skills" },
   opencode: { user: ".opencode/skills", project: ".opencode/skills" }
 };
@@ -23,7 +25,7 @@ function help() {
 Portable software-development skill installer
 
 Usage:
-  develope install [--agent all|claude|codex|cursor|copilot|gemini|windsurf|opencode] [--scope user|project] [--force]
+  develope install [--agent all|claude|codex|cursor|copilot|gemini|antigravity|kiro|windsurf|opencode] [--scope user|project] [--force]
   develope list
   develope doctor
   develope uninstall [--agent NAME] [--scope user|project]
@@ -37,7 +39,8 @@ Options:
 
 Examples:
   npx develope install --agent all --scope user
-  npx develope install --agent codex --scope project
+  npx develope install --agent antigravity --scope user
+  npx develope install --agent kiro --scope project
 `);
 }
 
@@ -85,20 +88,23 @@ async function install(args) {
 async function list() {
   console.log("Supported agents:");
   for (const [name, paths] of Object.entries(AGENTS)) {
-    console.log(`  ${name.padEnd(10)} user: ~/${paths.user}/develope/SKILL.md | project: ${paths.project}/develope/SKILL.md`);
+    console.log(`  ${name.padEnd(12)} user: ~/${paths.user}/develope/SKILL.md | project: ${paths.project}/develope/SKILL.md`);
   }
 }
 
 async function doctor() {
   console.log(`Develope v${VERSION}`);
-  console.log(`Node.js: ${process.version} ${Number(process.versions.node.split(".")[0]) >= 18 ? "(supported)" : "(requires >=18)"}`);
+  const nodeMajor = Number(process.versions.node.split(".")[0]);
+  console.log(`Node.js: ${process.version} ${nodeMajor >= 18 ? "(supported)" : "(requires >=18)"}`);
   try {
     const content = await readFile(path.join(SKILL_SOURCE, "SKILL.md"), "utf8");
-    console.log(`Bundled skill: ${content.includes("---") ? "present" : "present (frontmatter not detected)"}`);
+    const hasFrontmatter = /^---\\s*\\n[\\s\\S]*?\\n---/u.test(content);
+    console.log(`Bundled skill: ${hasFrontmatter ? "present (valid frontmatter detected)" : "present (frontmatter not detected)"}`);
   } catch {
     console.error("Bundled skill: MISSING");
     process.exitCode = 1;
   }
+  console.log(`Agent targets: ${Object.keys(AGENTS).length} configured`);
   console.log(`Platform: ${process.platform}`);
 }
 
