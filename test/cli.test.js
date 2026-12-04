@@ -14,19 +14,24 @@ function run(...args) {
 test("prints version", () => {
   const result = run("--version");
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /0\\.1\\.1/);
+  assert.equal(result.stdout.trim(), "0.1.1");
 });
 
 test("lists all supported agents and their documented paths", () => {
   const result = run("list");
   assert.equal(result.status, 0);
   for (const agent of ["claude", "codex", "cursor", "copilot", "gemini", "antigravity", "kiro", "windsurf", "opencode"]) {
-    assert.match(result.stdout, new RegExp(agent));
+    assert.ok(result.stdout.includes(agent), `missing agent: ${agent}`);
   }
-  assert.match(result.stdout, /~\\/\.gemini\\/config\\/skills\\/develope/);
-  assert.match(result.stdout, /~\\/\.kiro\\/skills\\/develope/);
-  assert.match(result.stdout, /~\\/\.copilot\\/skills\\/develope/);
-  assert.match(result.stdout, /project: \.agents\\/skills\\/develope/);
+  for (const target of [
+    "~/.gemini/config/skills/develope",
+    "~/.kiro/skills/develope",
+    "~/.copilot/skills/develope",
+    ".agents/skills/develope",
+    ".github/skills/develope"
+  ]) {
+    assert.ok(result.stdout.includes(target), `missing skill path: ${target}`);
+  }
 });
 
 test("doctor detects bundled skill and configured targets", () => {
