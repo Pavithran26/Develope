@@ -2,7 +2,7 @@
 
 **A portable, agent-independent software development skill and CLI.**
 
-Develope gives AI coding agents a consistent engineering workflow: **Discover → Learn the Toolbox → Prove Value → Harden**. It includes practical Code Quality Principles and API LAW guidance, packaged as a standard Agent Skill and installed through an npm CLI.
+Develope gives AI coding agents a consistent engineering workflow: **Discover → Learn the Toolbox → Prove Value → Harden**. It includes practical Code Quality Principles, API LAW guidance, and an optional **Cascade Critique** review-and-refinement loop for non-trivial or risk-sensitive work. The skill is packaged in the standard Agent Skills format and installed through an npm CLI.
 
 ## Install with npx
 
@@ -83,7 +83,7 @@ Then users can run `npx --yes develope@latest install --agent all`.
 - Make errors useful.
 - Keep changes focused.
 
-See [the complete skill](skills/develope/SKILL.md) for the workflow and API LAW.
+See [the complete skill](skills/develope/SKILL.md) for the workflow, Cascade Critique, and API LAW.
 
 ## Status
 
