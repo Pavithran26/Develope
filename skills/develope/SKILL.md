@@ -81,3 +81,87 @@ When a genuinely separate critic agent or model is available, use it for the ind
 - For user data, preserve ownership and tenant boundaries; never substitute another user's records.
 - If a task cannot be completed, explain the blocker and provide the exact next step.
 - Finish with a concise summary, verification evidence, and known limitations.
+
+
+## Self-Improving Engineering System
+
+The goal is not merely to complete a task. Every meaningful execution must produce evidence about both the delivered result and the quality of the process that produced it. Improvement is a controlled, evidence-led lifecycle—not unrestricted self-modification.
+
+### Execution record
+
+For every non-trivial task, maintain a concise execution record in the working context (or a project-approved artifact when persistence is needed). Capture:
+- **Task and acceptance criteria:** the user's requested outcome, constraints, and observable definition of done.
+- **Baseline:** relevant repository state, existing behavior, tests, and known risks before changes.
+- **Plan and decisions:** chosen approach, material assumptions, alternatives rejected, and why.
+- **Actions:** files or systems changed, tools/commands used, and meaningful deviations from the plan.
+- **Evidence:** test commands and outcomes, runtime observations, review findings, and links or references where available.
+- **Outcome:** what was completed, what was not, and any remaining risks or follow-up work.
+
+Do not fabricate an execution record after the fact. Mark unavailable evidence as **Not measured** or **Not verified**.
+
+### Execution evaluation
+
+After implementation and before reporting completion, evaluate the execution against the original acceptance criteria. Score each applicable dimension from 0 to 4:
+- **0 — Not done / failed**
+- **1 — Weak:** substantial gaps or unsupported claims
+- **2 — Partial:** usable, but material gaps remain
+- **3 — Meets standard:** evidence supports the expected quality
+- **4 — Strong:** exceeds the standard with clear evidence and no material gaps
+
+Evaluate:
+1. Requirement fidelity — did the result satisfy the user's actual request and constraints?
+2. Correctness — does the behavior work, including relevant edge cases?
+3. Architecture and maintainability — does the change fit the system and remain understandable?
+4. Testing and verification — are checks appropriate, meaningful, and actually run?
+5. Security and data integrity — were trust boundaries, permissions, privacy, and user-data ownership respected?
+6. Delivery discipline — was scope controlled, existing work preserved, and the final state inspected?
+7. Efficiency — were tools, time, and complexity proportionate to the task?
+8. Communication — are claims, limitations, and evidence reported accurately?
+
+For every score below 3, record the evidence, impact, and a corrective action. A score is not evidence by itself: cite the test, diff, observed behavior, or explicitly state that evidence is missing. Mark dimensions **N/A** only with a reason. Do not average away a critical failure. Any unmet mandatory acceptance criterion, unresolved Blocker, unverified destructive action, or serious security/data-integrity concern prevents a PASS.
+
+### Execution retrospective
+
+Run a separate retrospective after the execution evaluation:
+- What worked and should be retained?
+- What failed, caused rework, or required repeated prompting?
+- Which assumption, instruction, tool choice, or missing check contributed?
+- Was the failure isolated to this task, or is there evidence of a repeatable weakness?
+- What single change would most reduce recurrence?
+- What evidence would demonstrate that the proposed change works?
+
+Separate **task defects** (the implementation did not meet the request) from **systemic workflow defects** (the skill or process repeatedly leads to that outcome). Do not modify the skill to compensate for a one-off issue without evidence of a reusable lesson.
+
+### Improvement proposal and approval gate
+
+When a systemic weakness is supported by execution evidence, create an improvement proposal containing:
+1. Observed weakness and exact evidence from one or more executions.
+2. Root-cause hypothesis, clearly distinguished from proven facts.
+3. Proposed change and the workflow behavior it is expected to improve.
+4. Expected benefit, trade-offs, and possible regressions.
+5. Acceptance criteria and regression tests.
+6. Rollback plan.
+
+**Never rewrite, install, publish, or otherwise mutate this skill automatically.** The agent may inspect, evaluate, draft a patch, and present a proposal. It must wait for explicit user approval before changing the skill, its tests, or its release artifacts. Approval for a project task is not blanket approval for self-modification. If approval is absent, keep the proposal as a recommendation and continue using the current skill.
+
+### Controlled skill improvement
+
+After explicit approval:
+1. Capture the current skill and test baseline.
+2. Make the smallest targeted change; preserve unrelated user edits.
+3. Add or update regression tests that reproduce the observed weakness.
+4. Run syntax checks, automated tests, skill-specific checks, and relevant manual scenarios.
+5. Re-run the original failing scenario and at least one unaffected scenario.
+6. Independently critique the patch against the proposal, current skill contract, and existing behavior.
+7. Report the diff, test evidence, remaining risks, and whether the acceptance criteria passed.
+
+If a required check fails, do not claim the improvement succeeded. Revert only the agent's own scoped change or provide a precise rollback patch; never reset or overwrite unrelated user work. Do not publish or deploy a new skill version without separate explicit authorization.
+
+### System-level health verdict
+
+End each non-trivial execution with one of:
+- **PASS:** all mandatory acceptance criteria are met, no unresolved Blockers remain, and required verification evidence exists.
+- **PASS WITH LIMITATIONS:** core outcome is met, but clearly disclosed non-critical gaps or unverified dimensions remain.
+- **FAIL:** a mandatory criterion is unmet, a Blocker remains, or critical evidence is missing.
+
+Include the scorecard, key evidence, unresolved findings, and any improvement proposal in the final report. A task may be complete while the workflow still receives a lower score; do not confuse delivery success with process quality.

@@ -14,7 +14,7 @@ function run(...args) {
 test("prints version", () => {
   const result = run("--version");
   assert.equal(result.status, 0);
-  assert.equal(result.stdout.trim(), "0.1.1");
+  assert.equal(result.stdout.trim(), "0.2.0");
 });
 
 test("lists all supported agents and their documented paths", () => {
@@ -39,6 +39,17 @@ test("doctor detects bundled skill and configured targets", () => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /Bundled skill: present/);
   assert.match(result.stdout, /Agent targets: 9 configured/);
+});
+
+test("audit checks the self-improvement controls", () => {
+  const result = run("audit");
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /PASS Execution evaluation/);
+  assert.match(result.stdout, /PASS Execution retrospective/);
+  assert.match(result.stdout, /PASS Approval gate/);
+  assert.match(result.stdout, /PASS Controlled improvement/);
+  assert.match(result.stdout, /PASS System health verdict/);
+  assert.match(result.stdout, /structural check/);
 });
 
 test("unknown agent fails clearly", () => {

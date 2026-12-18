@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 
-const VERSION = "0.1.1";
+const VERSION = "0.2.0";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL_SOURCE = path.join(ROOT, "skills", "develope");
 const AGENTS = {
@@ -28,6 +28,7 @@ Usage:
   develope install [--agent all|claude|codex|cursor|copilot|gemini|antigravity|kiro|windsurf|opencode] [--scope user|project] [--force]
   develope list
   develope doctor
+  develope audit
   develope uninstall [--agent NAME] [--scope user|project]
 
 Options:
@@ -108,7 +109,33 @@ async function doctor() {
   console.log(`Platform: ${process.platform}`);
 }
 
-async function uninstall(args) {
+
+async function audit() {
+  const content = await readFile(path.join(SKILL_SOURCE, "SKILL.md"), "utf8");
+  const required = [
+    ["Execution evaluation", "### Execution evaluation"],
+    ["Execution retrospective", "### Execution retrospective"],
+    ["Approval gate", "### Improvement proposal and approval gate"],
+    ["Controlled improvement", "### Controlled skill improvement"],
+    ["System health verdict", "### System-level health verdict"],
+    ["Cascade Critique", "## Cascade Critique"]
+  ];
+  const missing = required.filter(([, marker]) => !content.includes(marker));
+  console.log(`Develope v${VERSION} — bundled skill audit`);
+  for (const [label, marker] of required) {
+    console.log(`${content.includes(marker) ? "PASS" : "FAIL"} ${label}`);
+  }
+  const protectsApproval = /wait for explicit user approval/i.test(content);
+  console.log(`${protectsApproval ? "PASS" : "FAIL"} Explicit approval required before skill mutation`);
+  if (!protectsApproval) missing.push(["Explicit approval gate", "wait for explicit user approval"]);
+  if (missing.length) {
+    console.error(`Audit failed: ${missing.length} required control(s) missing.`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log("Audit passed. This is a structural check, not proof that a particular execution was successful.");
+}
+\nasync function uninstall(args) {
   const scope = option(args, "--scope", "user");
   if (!["user", "project"].includes(scope)) throw new Error("--scope must be user or project.");
   const selected = targets(option(args, "--agent", "all"));
@@ -131,6 +158,7 @@ async function main() {
   if (command === "install") return install(args);
   if (command === "list") return list();
   if (command === "doctor") return doctor();
+  if (command === "audit") return audit();
   if (command === "uninstall") return uninstall(args);
   help();
   process.exitCode = 1;

@@ -2,7 +2,7 @@
 
 **A portable, agent-independent software development skill and CLI.**
 
-Develope gives AI coding agents a consistent engineering workflow: **Discover → Learn the Toolbox → Prove Value → Harden**. It includes practical Code Quality Principles, API LAW guidance, and an optional **Cascade Critique** review-and-refinement loop for non-trivial or risk-sensitive work. The skill is packaged in the standard Agent Skills format and installed through an npm CLI.
+Develope gives AI coding agents a consistent engineering workflow: **Discover → Learn the Toolbox → Prove Value → Harden → Evaluate → Retrospect → Improve (with approval)**. It includes practical Code Quality Principles, API LAW guidance, **Cascade Critique**, and a controlled self-improvement loop that evaluates execution evidence, identifies systemic weaknesses, proposes changes, and waits for explicit approval before modifying the skill. The skill is packaged in the standard Agent Skills format and installed through an npm CLI.
 
 ## Install with npx
 
@@ -26,7 +26,7 @@ Use `--force` to replace an existing Develope installation. Without it, existing
 | --- | --- |
 | `develope install` | Install the skill into agent skill directories |
 | `develope list` | List supported agents and target paths |
-| `develope doctor` | Check the bundled skill and Node.js runtime |
+| `develope doctor` | Check the bundled skill and Node.js runtime |\n| `develope audit` | Audit the bundled skill for required self-improvement and review protocols |
 | `develope uninstall` | Remove Develope from selected agent directories |
 
 Options: `--agent all|claude|codex|cursor|copilot|gemini|antigravity|kiro|windsurf|opencode`, `--scope user|project`, and `--force` (install only).
@@ -87,7 +87,7 @@ See [the complete skill](skills/develope/SKILL.md) for the workflow, Cascade Cri
 
 ## Status
 
-Version 0.1.1 adds official Antigravity, Kiro, and GitHub Copilot skill locations. The CLI installs files to documented directories; successful discovery must still be verified inside each host application.
+Version 0.2.0 adds execution evaluation, evidence-based retrospectives, approval-gated skill improvement, and a read-only `audit` command. The CLI installs files to documented directories; successful discovery must still be verified inside each host application.
 
 ## License
 
