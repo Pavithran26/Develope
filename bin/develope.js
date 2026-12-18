@@ -157,7 +157,8 @@ async function main() {
   if (args.includes("--version") || command === "--version" || command === "-v") return console.log(VERSION);
   if (command === "install") return install(args);
   if (command === "list") return list();
-  if (command === "doctor") return doctor();\n  if (command === "audit") return audit();
+  if (command === "doctor") return doctor();
+  if (command === "audit") return audit();
   if (command === "uninstall") return uninstall(args);
   help();
   process.exitCode = 1;
