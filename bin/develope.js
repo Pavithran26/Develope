@@ -28,6 +28,7 @@ Usage:
   develope install [--agent all|claude|codex|cursor|copilot|gemini|antigravity|kiro|windsurf|opencode] [--scope user|project] [--force]
   develope list
   develope doctor
+  develope audit
   develope uninstall [--agent NAME] [--scope user|project]
 
 Options:
